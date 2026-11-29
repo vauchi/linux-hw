@@ -83,6 +83,7 @@ fn main() {
         Mode::Connect(address, duration) => (
             Command::BleConnect {
                 device_id: address.clone(),
+                prepared: None,
             },
             duration,
             Some(address),
@@ -91,6 +92,7 @@ fn main() {
             Command::BleStartAdvertising {
                 service_uuid: SERVICE.into(),
                 payload: TOKEN.to_vec(),
+                prepared: None,
             },
             duration,
             None,
@@ -140,6 +142,7 @@ fn dial(hardware: &mut LinuxHardware, device_id: &str) {
         Command::BleStopScanning,
         Command::BleConnect {
             device_id: device_id.into(),
+            prepared: None,
         },
     ] {
         println!("execute: {command:?}");

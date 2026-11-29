@@ -57,6 +57,7 @@ fn a_central_writing_the_largest_attribute_value_reaches_core_whole() {
         .execute(Command::BleStartAdvertising {
             service_uuid: "core-service".into(),
             payload: vec![1, 2],
+            prepared: None,
         })
         .unwrap();
 
@@ -186,6 +187,7 @@ fn a_command_without_a_backend_is_unsupported() {
         hardware.execute(Command::BleStartAdvertising {
             service_uuid: "core-service".into(),
             payload: vec![1],
+            prepared: None,
         }),
         Err(ExecuteError::Unsupported)
     );

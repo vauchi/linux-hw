@@ -37,6 +37,7 @@ fn connected() -> LinuxHardware {
     hardware
         .execute(Command::BleConnect {
             device_id: "peer".into(),
+            prepared: None,
         })
         .unwrap();
     hardware

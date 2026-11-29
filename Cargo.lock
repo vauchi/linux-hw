@@ -1791,8 +1791,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-contract"
-version = "0.102.0"
-source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.102.0#dd4bb9199067ad9a971be47a1551ea18172cca63"
+version = "0.103.0"
+source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.103.0#a59b922fe636acda6795fa97f3b777fcbbfd20a6"
 dependencies = [
  "serde",
  "serde_json",
@@ -1802,7 +1802,7 @@ dependencies = [
 
 [[package]]
 name = "vauchi-linux-hw"
-version = "0.106.0"
+version = "0.107.0"
 dependencies = [
  "alsa",
  "futures-util",

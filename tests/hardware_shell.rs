@@ -165,6 +165,7 @@ async fn advertising_runs_until_core_sends_the_stop() {
         .execute(Command::BleStartAdvertising {
             service_uuid: "core-service".into(),
             payload: vec![7, 9],
+            prepared: None,
         })
         .unwrap();
     assert_eq!(
@@ -209,6 +210,7 @@ async fn a_command_without_a_port_is_unsupported_and_reports_nothing() {
         Command::AccelerometerStop,
         Command::BleConnect {
             device_id: "peer".into(),
+            prepared: None,
         },
         outbound_write,
     ] {

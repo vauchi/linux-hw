@@ -116,7 +116,10 @@ async fn a_connect_dials_the_peer_and_core_hears_the_outbound_link() {
     let mut f = fixture();
 
     f.shell
-        .execute(outbound(|device_id| Command::BleConnect { device_id }))
+        .execute(outbound(|device_id| Command::BleConnect {
+            device_id,
+            prepared: None,
+        }))
         .unwrap();
 
     assert_eq!(f.lifecycle.recv().await.unwrap(), format!("connect {PEER}"));
@@ -135,7 +138,10 @@ async fn a_connect_dials_the_peer_and_core_hears_the_outbound_link() {
 async fn outbound_writes_and_reads_go_to_the_connected_link() {
     let mut f = fixture();
     f.shell
-        .execute(outbound(|device_id| Command::BleConnect { device_id }))
+        .execute(outbound(|device_id| Command::BleConnect {
+            device_id,
+            prepared: None,
+        }))
         .unwrap();
     next_event(&mut f.shell).await;
 
@@ -176,7 +182,10 @@ async fn outbound_writes_and_reads_go_to_the_connected_link() {
 async fn a_disconnect_drops_the_outbound_link() {
     let mut f = fixture();
     f.shell
-        .execute(outbound(|device_id| Command::BleConnect { device_id }))
+        .execute(outbound(|device_id| Command::BleConnect {
+            device_id,
+            prepared: None,
+        }))
         .unwrap();
     assert_eq!(f.lifecycle.recv().await.unwrap(), format!("connect {PEER}"));
 
@@ -196,7 +205,10 @@ async fn a_disconnect_drops_the_outbound_link() {
 async fn a_request_for_another_device_is_refused_and_leaves_the_link_up() {
     let mut f = fixture();
     f.shell
-        .execute(outbound(|device_id| Command::BleConnect { device_id }))
+        .execute(outbound(|device_id| Command::BleConnect {
+            device_id,
+            prepared: None,
+        }))
         .unwrap();
     next_event(&mut f.shell).await;
 
@@ -237,7 +249,10 @@ async fn outbound_commands_without_a_central_are_unsupported() {
     let mut shell = HardwareShell::new();
 
     assert_eq!(
-        shell.execute(outbound(|device_id| Command::BleConnect { device_id })),
+        shell.execute(outbound(|device_id| Command::BleConnect {
+            device_id,
+            prepared: None
+        })),
         Err(ExecuteError::Unsupported)
     );
     assert_eq!(
