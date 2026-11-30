@@ -25,7 +25,7 @@ default:
 
 include:
   - project: 'vauchi/scripts'
-    ref: ci-templates-v2026.11.17
+    ref: ci-templates-v2026.11.31
     file:
       - '/ci-templates/lint-docs.yml'
       - '/ci-templates/allow-git.yml'
@@ -34,18 +34,12 @@ include:
       - '/ci-templates/rust-base.yml'
       - '/ci-templates/release.yml'
       - '/ci-templates/security.yml'
+      - '/ci-templates/advisory-exceptions.yml'
       - '/ci-templates/timeouts.yml'
       - '/ci-templates/github-mirror.yml'
 
 variables:
-  VAUCHI_SCRIPTS_REF: "ci-templates-v2026.11.17"
-  # cargo audit runs with --deny warnings; every entry here is an
-  # advisory with no fix available to us, not one we chose to skip.
-  #   RUSTSEC-2026-0543  chrono and chrono-tz unmaintained, only via
-  #   RUSTSEC-2026-0555  rxing, the QR decoder behind the qr-decode
-  #                      feature, now part of camera-preview's default.
-  #                      deny.toml carries the same policy (private#1274).
-  AUDIT_IGNORES: "--ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0555"
+  VAUCHI_SCRIPTS_REF: "ci-templates-v2026.11.31"
 
 stages:
   - auto-tag
@@ -130,6 +124,11 @@ security:audit:
 # exemptions with it.
 security:deny:
   extends: [.rust-runner-readonly, .security-deny-job]
+
+# Every advisory exception in deny.toml is owned and expires; the old
+# AUDIT_IGNORES and .cargo/audit.toml lists fail here (vauchi/private#1277).
+check:advisory-exceptions:
+  extends: [.advisory-exceptions-job]
 
 # deny.toml's git sources match the reviewed list in vauchi/scripts
 # policy/allowed-git-sources.txt (vauchi/private#1162).
