@@ -90,6 +90,18 @@ test:unit:
   script:
     - cargo test --features fake-bluez,qr-decode
 
+# The contract's canonical fixtures replayed through the shell with a fake
+# behind every OS port (ADR-077 items 9 and 10, D-7), as the job of the same
+# name does in apple-hw, android-hw and windows-hw.
+contract:replay:
+  extends: [.rust-runner, .mr-or-main, .timeout-standard, .native-camera]
+  stage: test
+  needs:
+    - job: lint:format
+      optional: true
+  script:
+    - cargo test --locked --test contract_replay
+
 test:audio:
   extends: [.rust-runner, .mr-or-main, .timeout-standard, .native-camera]
   stage: test
